@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一般社団法人ＳｔｏＳ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --accent: #8b6f47;
+    --light: #e8e0d0;
+    --white: #faf8f4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif JP', serif;
+    line-height: 1.9;
+  }
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.15em;
+    color: var(--paper);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .logo span {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    margin-top: 4px;
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+  }
+  nav a {
+    color: var(--light);
+    text-decoration: none;
+    margin-left: 32px;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 40px 100px;
+    text-align: center;
+    border-bottom: 3px solid var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .hero p {
+    font-size: 1rem;
+    color: var(--light);
+    letter-spacing: 0.1em;
+    font-weight: 300;
+  }
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 64px 40px;
+  }
+  .section h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    border-left: 4px solid var(--accent);
+    padding-left: 20px;
+    margin-bottom: 40px;
+    color: var(--ink);
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0;
+    border-top: 1px solid var(--light);
+  }
+  .info-grid dt, .info-grid dd {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--light);
+    font-size: 0.95rem;
+  }
+  .info-grid dt {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .phase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .phase-card {
+    background: var(--white);
+    border: 1px solid var(--light);
+    border-top: 3px solid var(--accent);
+    padding: 28px;
+  }
+  .phase-card h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .phase-card .tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .phase-card p {
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.8;
+  }
+  .nav-links {
+    background: var(--white);
+    border-top: 1px solid var(--light);
+    padding: 48px 40px;
+  }
+  .nav-links-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .nav-card {
+    background: var(--paper);
+    border: 1px solid var(--light);
+    padding: 28px 24px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.2s, transform 0.2s;
+    display: block;
+  }
+  .nav-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .nav-card h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .nav-card p {
+    font-size: 0.8rem;
+    color: #777;
+    line-height: 1.7;
+  }
+  footer {
+    background: var(--ink);
+    color: var(--light);
+    text-align: center;
+    padding: 40px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  @media (max-width: 700px) {
+    .header-inner { flex-direction: column; gap: 20px; }
+    nav a { margin-left: 16px; }
+    .logo { font-size: clamp(1rem, 4vw, 1.6rem); white-space: nowrap; }
+    .hero h1 { font-size: clamp(1.2rem, 5vw, 2.8rem); white-space: nowrap; }
+    .phase-grid { grid-template-columns: 1fr; }
+    .nav-links-inner { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 120px 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">一般社団法人ＳｔｏＳ<span>Association ＳｔｏＳ</span></a>
+    <nav>
+      <a href="index.html">トップ</a>
+      <a href="policy.html">不正防止方針</a>
+      <a href="contact.html">相談・告発窓口</a>
+      <a href="data-policy.html">データ管理</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>一般社団法人 ＳｔｏＳ</h1>
+  <p>個人と社会の統合を通じて、新たな存在の在り方を探求する</p>
+</div>
+
+<div class="section">
+  <h2>目的</h2>
+  <div style="background: var(--white); border: 1px solid var(--light); border-left: 4px solid var(--accent); padding: 40px; margin-bottom: 32px;">
+    <p style="font-size: 0.95rem; line-height: 2.2; margin-bottom: 8px;">当法人は、2050年までに、「Self to System」から「Success to Self」への進化モデルを通じて、個人・組織・社会が持続可能かつ調和のとれた発展を遂げる社会の実現を目指す。</p>
+    <p style="font-size: 0.95rem; line-height: 2.2;">これにより、人々が自己の可能性を最大限に発揮し、相互に支え合いながら豊かな未来を創造することに寄与する。</p>
+  </div>
+</div>
+
+<div class="section">
+  <h2>機関基本情報</h2>
+  <dl class="info-grid">
+    <dt>機関名</dt>
+    <dd>一般社団法人ＳｔｏＳ</dd>
+    <dt>所在地</dt>
+    <dd>〒700-0026 岡山県岡山市北区奉還町四丁目13番6号</dd>
+    <dt>代表理事</dt>
+    <dd>藤本佳久</dd>
+    <dt>設立</dt>
+    <dd>2018年12月3日</dd>
+    <dt>連絡先</dt>
+    <dd><a href="mailto:hello@stos.hhh.earth">hello@stos.hhh.earth</a></dd>
+  </dl>
+</div>
+
+<div class="section" style="padding-top: 0;">
+  <h2>事業内容</h2>
+  <div class="phase-grid">
+    <div class="phase-card">
+      <h3>1. 自己理解と基盤構築の支援</h3>
+      <span class="tag">LowPhase：Self / Society / System</span>
+      <p>個人の自己探求を促進し、社会との関係性やシステム理解を深める教育プログラムの企画・運営</p>
+      <p>社会的適応力を高めるワークショップやセミナーの開催</p>
+    </div>
+    <div class="phase-card">
+      <h3>2. 仕組みの設計と内的統合の推進</h3>
+      <span class="tag">MidPhase：System / Sigma / Self</span>
+      <p>組織やコミュニティにおけるシステム構築と運用に関するコンサルティング</p>
+      <p>内的統合感（Sigma）を高めるためのリーダーシップ研修やメンタリング</p>
+    </div>
+    <div class="phase-card">
+      <h3>3. 社会への接続と成果の創出</h3>
+      <span class="tag">HighPhase：Society / Success / System</span>
+      <p>社会課題の解決を目指すプロジェクトの企画・実施</p>
+      <p>成果を社会に還元するためのプラットフォームやネットワークの構築</p>
+    </div>
+    <div class="phase-card">
+      <h3>4. 存在の影響力と共鳴の深化</h3>
+      <span class="tag">PresencePhase：Sigma / Self / Society</span>
+      <p>個人や組織の存在そのものが社会にポジティブな影響を与えるための環境づくり</p>
+      <p>共鳴と調和を重視したコミュニティの形成と支援</p>
+    </div>
+    <div class="phase-card">
+      <h3>5. 成果の共有と進化の促進</h3>
+      <span class="tag">EvolutionPhase：Success / System / Sigma</span>
+      <p>成功事例や知見を共有し、持続可能なシステムとして定着させるための出版・発信活動</p>
+      <p>新たな統合や進化を促す研究開発やイノベーション支援</p>
+    </div>
+    <div class="phase-card">
+      <h3>6. 再定義と新たな自己の探求</h3>
+      <span class="tag">NextPhase：Self</span>
+      <p>これまでの成果や役割を手放し、新たな自己やビジョンを模索するためのリトリートや内省プログラムの提供</p>
+      <p>次なる循環に向けた準備と再構築を支援する活動</p>
+    </div>
+  </div>
+  <p style="margin-top: 24px; font-size: 0.9rem;">7. 前各号に附帯または関連する一切の事業</p>
+</div>
+
+<div class="nav-links">
+  <div class="nav-links-inner">
+    <a href="policy.html" class="nav-card">
+      <h3>不正防止への取組方針</h3>
+      <p>競争的研究費等の不正使用防止に関する基本方針と取組内容</p>
+    </a>
+    <a href="contact.html" class="nav-card">
+      <h3>研究不正 相談・告発窓口</h3>
+      <p>研究活動における不正行為に関する相談・告発の受付窓口</p>
+    </a>
+    <a href="data-policy.html" class="nav-card">
+      <h3>研究データ管理ポリシー</h3>
+      <p>研究データの保存・管理・開示に関する方針</p>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 一般社団法人ＳｔｏＳ　All Rights Reserved.</p>
+  <p style="margin-top:8px;"><a href="mailto:hello@stos.hhh.earth">hello@stos.hhh.earth</a></p>
+</footer>
+</body>
+</html>
